@@ -1,5 +1,7 @@
 import { apiUrl } from "./config";
 
+export const clearAdminToken = () => localStorage.removeItem(KEY);
+
 export class ApiError extends Error {
   constructor(public status: number, message: string) {
     super(message);
@@ -21,8 +23,10 @@ export async function api<T = void>(path: string, method = "GET", body?: unknown
     },
     body: body === undefined || typeof body === "string" ? body : JSON.stringify(body),
   });
-  if (res.status === 401) localStorage.removeItem(KEY);
+  if (res.status === 401) clearAdminToken();
   if (!res.ok) throw new ApiError(res.status, (await res.text()).trim() || res.statusText);
-  if (path === "/api/admin/login") localStorage.setItem(KEY, ((await res.json()) as { token: string }).token);
-  return res.status === 204 ? (undefined as T) : ((await res.json()) as T);
+  if (res.status === 204) return undefined as T;
+  const data = (await res.json()) as T; // read the body once only
+  if (path === "/api/admin/login") localStorage.setItem(KEY, (data as { token: string }).token);
+  return data;
 }
