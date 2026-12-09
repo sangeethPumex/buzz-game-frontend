@@ -38,6 +38,9 @@ export function SlotList({ teams, slots, send }: Props) {
           />
         </label>
         <Button type="submit" variant="secondary" disabled={n === slots}>Update</Button>
+        <Button type="button" size="sm" variant="outlineDanger" className="ml-auto" disabled={teams.length === 0} onClick={() => confirm(`Remove all ${teams.length} teams?`) && send("remove_all_teams")}>
+          Remove all
+        </Button>
       </form>
       <ul className="space-y-2">
         {Array.from({ length: slots }, (_, i) => i + 1).map((slot) => {

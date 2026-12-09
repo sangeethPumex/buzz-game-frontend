@@ -1,5 +1,6 @@
 "use client";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { adminToken } from "@/lib/api";
 import { wsUrl } from "@/lib/config";
 import type { AdminTeam, Role, ServerEvent, Snapshot } from "@/lib/types";
 
@@ -36,6 +37,7 @@ export function useGameSocket({ role, token, enabled = true, onEvent, onRegister
       setStatus("connecting");
       const qs = new URLSearchParams({ role });
       if (tokenRef.current) qs.set("token", tokenRef.current);
+      if (role === "admin" && adminToken()) qs.set("auth", adminToken()!);
       const ws = new WebSocket(`${wsUrl()}/ws?${qs}`);
       wsRef.current = ws;
       ws.onopen = () => {
