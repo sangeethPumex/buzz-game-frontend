@@ -53,7 +53,7 @@ export function QuestionForm({ initial, onDone }: Props) {
               <input type="radio" name="correct" checked={q.correct_index === i} onChange={() => setQ({ ...q, correct_index: i })} aria-label={`Option ${i + 1} is correct`} />
               <input value={o} onChange={(e) => setOpt(i, e.target.value)} placeholder={`Option ${i + 1}`} required className="flex-1 rounded border border-line bg-surface px-2 py-1.5" />
               {opts.length > 2 && (
-                <Button type="button" size="sm" variant="secondary" onClick={() => setQ({ ...q, options: opts.filter((_, j) => j !== i), correct_index: 0 })}>✕</Button>
+                <Button type="button" size="sm" variant="secondary" onClick={() => setQ({ ...q, options: opts.filter((_, j) => j !== i), correct_index: 0 })}>Remove</Button>
               )}
             </div>
           ))}

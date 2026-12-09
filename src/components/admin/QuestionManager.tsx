@@ -33,8 +33,8 @@ export function QuestionManager({ questions, onChange }: { questions: AdminQuest
                 <p className="truncate text-sm font-medium">{q.body}</p>
                 <p className="text-xs text-muted">{q.type.toUpperCase()} · {q.points} pts · {q.arm_delay_ms}ms</p>
               </div>
-              <Button size="sm" variant="secondary" disabled={i === 0} onClick={() => move(i, -1)} aria-label="Move up">↑</Button>
-              <Button size="sm" variant="secondary" disabled={i === questions.length - 1} onClick={() => move(i, 1)} aria-label="Move down">↓</Button>
+              <Button size="sm" variant="secondary" disabled={i === 0} onClick={() => move(i, -1)} aria-label="Move up">Up</Button>
+              <Button size="sm" variant="secondary" disabled={i === questions.length - 1} onClick={() => move(i, 1)} aria-label="Move down">Down</Button>
               <Button size="sm" variant="secondary" onClick={() => setEditing(q.id)}>Edit</Button>
               <Button size="sm" variant="outlineDanger" onClick={() => confirm("Delete this question?") && run(api(`/api/admin/questions/${q.id}`, "DELETE"))}>Delete</Button>
             </li>

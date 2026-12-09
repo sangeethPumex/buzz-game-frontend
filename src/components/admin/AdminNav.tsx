@@ -25,7 +25,7 @@ export function AdminNav() {
             </Link>
           ))}
         </nav>
-        <a href="/display" target="_blank" className="ml-auto text-sm font-medium text-info hover:underline">Open display ↗</a>
+        <a href="/display" target="_blank" className="ml-auto text-sm font-medium text-info hover:underline">Open display</a>
       </div>
     </header>
   );

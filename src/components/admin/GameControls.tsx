@@ -13,12 +13,15 @@ interface Props {
 export function GameControls({ snap, send }: Props) {
   const { phase, current } = snap;
   const wrong = snap.last_judge?.correct === false;
+  const nextTeam = snap.queue[0];
   const hint =
     phase === "LOBBY" ? "Wait for teams to join, then start the game."
     : phase === "QUESTION_PENDING" ? "Question is up. Buzzers unlock shortly."
     : phase === "ARMED" ? "Buzzers are open. Waiting for a team to buzz…"
     : phase === "BUZZED" ? `${snap.buzzed?.name ?? "A team"} buzzed first. Hear their answer, then judge it.`
-    : phase === "JUDGED" ? (wrong ? "Marked wrong. Reopen the buzzer or move on." : "Marked correct. Move on when ready.")
+    : phase === "JUDGED" ? (wrong
+      ? (nextTeam ? `Marked wrong. ${nextTeam.name} buzzed next: pass the question to them.` : "Marked wrong. Reopen the buzzer or move on.")
+      : "Marked correct. Move on when ready.")
     : "No questions left. The game is over.";
 
   return (
@@ -46,15 +49,17 @@ export function GameControls({ snap, send }: Props) {
 
           {phase === "BUZZED" && (
             <>
-              <Button size="lg" variant="success" onClick={() => send("judge", { correct: true })}>✓ Correct</Button>
-              <Button size="lg" variant="danger" onClick={() => send("judge", { correct: false })}>✗ Wrong</Button>
+              <Button size="lg" variant="success" onClick={() => send("judge", { correct: true })}>Correct</Button>
+              <Button size="lg" variant="danger" onClick={() => send("judge", { correct: false })}>Wrong</Button>
             </>
           )}
 
           {phase === "JUDGED" && (
             <>
-              <Button size="lg" onClick={() => send("next")}>Next question →</Button>
-              {wrong && <Button variant="secondary" onClick={() => send("reopen_buzzer")}>Reopen buzzer</Button>}
+              {wrong && nextTeam && <Button size="lg" onClick={() => send("pass_next")}>Pass to {nextTeam.name}</Button>}
+              <Button size="lg" variant={wrong && nextTeam ? "secondary" : "primary"} onClick={() => send("next")}>Next question</Button>
+              {wrong && !nextTeam && <Button variant="secondary" onClick={() => send("reopen_buzzer")}>Reopen buzzer</Button>}
+              {wrong && nextTeam && <Button variant="secondary" onClick={() => send("reopen_buzzer")}>Reopen for all</Button>}
             </>
           )}
 

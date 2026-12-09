@@ -43,6 +43,7 @@ export interface Snapshot {
   team_count: number;
   question: PublicQuestion | null;
   buzzed: ScoreRow | null;
+  queue: ScoreRow[]; // teams that buzzed after the winner, in order
   last_judge: { team_id: string; correct: boolean; delta: number } | null;
   reveal: { correct_index?: number; answer?: string } | null;
   scoreboard: ScoreRow[];

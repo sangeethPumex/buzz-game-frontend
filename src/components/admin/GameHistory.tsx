@@ -12,7 +12,7 @@ export function GameHistory({ games }: { games: GameRecord[] }) {
             <div>
               <p className="text-sm text-muted">{new Date(g.ended_at).toLocaleString()}</p>
               <p className="text-lg font-semibold">
-                🏆 {g.winner || "No teams"}
+                Winner: {g.winner || "No teams"}
               </p>
             </div>
             <Badge tone={g.finished ? "green" : "neutral"}>{g.finished ? "Completed" : "Reset mid-game"}</Badge>
