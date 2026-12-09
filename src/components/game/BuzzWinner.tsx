@@ -19,7 +19,7 @@ export function BuzzWinner({ snap, big = false }: { snap: Snapshot; big?: boolea
           <span className={`${big ? "text-3xl" : "text-base"} font-semibold ${verdictTone}`}>{verdict}</span>
         </p>
       </div>
-      {snap.queue.length > 0 && (
+      {snap.queue?.length > 0 && (
         <div className="rounded-sd border border-line bg-surface px-5 py-3">
           <p className={`${big ? "text-xl" : "text-xs"} font-medium uppercase tracking-wide text-muted`}>Next in line</p>
           <ol className={`${big ? "text-3xl" : "text-base"} mt-1 space-y-1`}>

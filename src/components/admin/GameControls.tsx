@@ -13,7 +13,7 @@ interface Props {
 export function GameControls({ snap, send }: Props) {
   const { phase, current } = snap;
   const wrong = snap.last_judge?.correct === false;
-  const nextTeam = snap.queue[0];
+  const nextTeam = snap.queue?.[0]; // undefined on a backend older than the buzz queue
   const hint =
     phase === "LOBBY" ? "Wait for teams to join, then start the game."
     : phase === "QUESTION_PENDING" ? "Question is up. Buzzers unlock shortly."
