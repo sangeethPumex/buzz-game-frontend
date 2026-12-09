@@ -16,7 +16,7 @@ export function JoinForm({ slotsLeft, error, onSubmit }: Props) {
   const closed = slotsLeft <= 0;
 
   return (
-    <Card title={closed ? "Registration closed" : `Enter your team name · ${slotsLeft} slot${slotsLeft === 1 ? "" : "s"} left`}>
+    <Card title={closed ? "Registration closed" : `Enter your team name · ${slotsLeft} spot${slotsLeft === 1 ? "" : "s"} left`}>
       <form
         className="space-y-4"
         onSubmit={(e) => {

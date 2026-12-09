@@ -18,7 +18,7 @@ export function SlotList({ teams, slots, send }: Props) {
   const colors = teamColors(teams);
   const bySlot = new Map(teams.map((t) => [t.slot, t]));
   return (
-    <Card title={`Team slots ${teams.length}/${slots}`}>
+    <Card title={`Teams ${teams.length}/${slots}`}>
       <form
         className="mb-4 flex items-end gap-2"
         onSubmit={(e) => {
@@ -27,7 +27,7 @@ export function SlotList({ teams, slots, send }: Props) {
         }}
       >
         <label className="block space-y-1">
-          <span className="text-xs font-medium text-sub">Number of slots</span>
+          <span className="text-xs font-medium text-sub">Number of teams</span>
           <input
             type="number"
             min={1}
@@ -45,7 +45,7 @@ export function SlotList({ teams, slots, send }: Props) {
           return (
             <li key={slot} className="flex items-center justify-between gap-2 rounded-sd bg-tint px-3 py-2 text-sm">
               <span className="flex items-center gap-2">
-                <span className="w-14 text-muted">Slot {slot}</span>
+                <span className="w-14 text-muted">Team {slot}</span>
                 {t ? (
                   <>
                     <span title={t.online ? "Online" : "Offline"} className={`inline-block size-2 rounded-full ${t.online ? "bg-good" : "bg-muted/40"}`} />
@@ -56,7 +56,7 @@ export function SlotList({ teams, slots, send }: Props) {
                 )}
               </span>
               {t && (
-                <Button size="sm" variant="outlineDanger" onClick={() => confirm(`Remove ${t.name} and free slot ${slot}?`) && send("remove_team", { team_id: t.id })}>
+                <Button size="sm" variant="outlineDanger" onClick={() => confirm(`Remove ${t.name} and free Team ${slot}?`) && send("remove_team", { team_id: t.id })}>
                   Remove
                 </Button>
               )}

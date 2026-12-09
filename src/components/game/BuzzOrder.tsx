@@ -20,7 +20,7 @@ export function BuzzOrder({ snap, big = false }: { snap: Snapshot; big?: boolean
           <span className="truncate">
             <span className="mr-4 tabular-nums text-muted">{e.pos}</span>
             <TeamName id={e.id} name={e.name} colors={colors} />
-            <span className={`ml-3 ${big ? "text-2xl" : "text-xs"} text-muted`}>Slot {e.slot}</span>
+            <span className={`ml-3 ${big ? "text-2xl" : "text-xs"} text-muted`}>Team {e.slot}</span>
           </span>
           <span className={`${big ? "text-3xl" : "text-sm"} tabular-nums text-sub`}>
             {e.pos === 1 ? "first" : `+${e.gap_ms.toFixed(1)} ms`}

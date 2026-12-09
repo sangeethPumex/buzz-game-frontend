@@ -38,7 +38,7 @@ export default function PlayPage() {
       <div className="mx-auto flex min-h-screen max-w-md flex-col items-center justify-center gap-8 p-6">
         <p className="text-2xl">
           <TeamName id={you.id} name={you.name} colors={colors} />
-          <span className="ml-3 text-sm text-muted">Slot {you.slot}</span>
+          <span className="ml-3 text-sm text-muted">Team {you.slot}</span>
         </p>
         <BuzzButton you={you} onBuzz={() => send("buzz")} />
       </div>
