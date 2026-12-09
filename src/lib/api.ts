@@ -9,10 +9,9 @@ export class ApiError extends Error {
 }
 
 const KEY = "admin_auth";
-/** Bearer fallback: mobile browsers drop the cross-site admin cookie. */
 export const adminToken = () => (typeof window === "undefined" ? null : localStorage.getItem(KEY));
 
-/** JSON fetch that always sends the admin cookie (API lives on another domain). */
+/** JSON fetch that sends the admin bearer token. */
 export async function api<T = void>(path: string, method = "GET", body?: unknown): Promise<T> {
   const res = await fetch(`${apiUrl()}${path}`, {
     method,

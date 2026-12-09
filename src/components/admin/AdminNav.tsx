@@ -1,12 +1,11 @@
 "use client";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { api, clearAdminToken } from "@/lib/api";
+import { clearAdminToken } from "@/lib/api";
 
 export function AdminNav() {
   const router = useRouter();
-  const logout = async () => {
-    await api("/api/admin/logout", "POST").catch(() => {}); // clear the cookie; token is dropped regardless
+  const logout = () => {
     clearAdminToken();
     router.replace("/admin/login");
   };

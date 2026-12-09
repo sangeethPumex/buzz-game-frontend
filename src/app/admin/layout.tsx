@@ -12,7 +12,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
   const [authed, setAuthed] = useState(false);
   const [error, setError] = useState("");
 
-  // The cookie is HttpOnly, so probe an admin route; 401 means go to login.
+  // Probe an admin route; 401 (missing/expired token) means go to login.
   useEffect(() => {
     if (isLogin) return;
     api("/api/admin/me").then(
