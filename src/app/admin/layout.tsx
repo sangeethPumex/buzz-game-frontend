@@ -15,7 +15,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
   // The cookie is HttpOnly, so probe an admin route; 401 means go to login.
   useEffect(() => {
     if (isLogin) return;
-    api("/api/admin/settings").then(
+    api("/api/admin/me").then(
       () => setAuthed(true),
       (e) => (e instanceof ApiError && e.status === 401 ? router.replace("/admin/login") : setError("Cannot reach the server")),
     );

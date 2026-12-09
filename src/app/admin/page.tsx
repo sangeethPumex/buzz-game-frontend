@@ -1,10 +1,9 @@
 "use client";
 import { useState } from "react";
-import { GameControls } from "@/components/admin/GameControls";
-import { SettingsForm } from "@/components/admin/SettingsForm";
-import { TeamList } from "@/components/admin/TeamList";
+import { SlotList } from "@/components/admin/SlotList";
+import { BuzzOrder } from "@/components/game/BuzzOrder";
 import { ConnectionBanner } from "@/components/game/ConnectionBanner";
-import { Scoreboard } from "@/components/game/Scoreboard";
+import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { ErrorText } from "@/components/ui/ErrorText";
 import { useGameSocket } from "@/hooks/useGameSocket";
@@ -13,7 +12,7 @@ export default function AdminPage() {
   const [error, setError] = useState("");
   const { status, snapshot, teams, send } = useGameSocket({
     role: "admin",
-    onEvent: (e) => e.type === "error" && setError(e.data.message),
+    onEvent: (e) => setError(e.data.message),
   });
 
   if (!snapshot) return <ConnectionBanner status={status} />;
@@ -21,17 +20,16 @@ export default function AdminPage() {
   return (
     <main>
       <ConnectionBanner status={status} />
-      <div className="mx-auto max-w-7xl space-y-6 p-6">
+      <div className="mx-auto max-w-6xl space-y-6 p-6">
         <ErrorText>{error}</ErrorText>
         <div className="grid gap-6 lg:grid-cols-[1fr_24rem]">
-          <div className="space-y-6">
-            <GameControls snap={snapshot} send={(t, d) => { setError(""); send(t, d); }} />
-            <SettingsForm key={JSON.stringify(snapshot.settings)} settings={snapshot.settings} />
-          </div>
-          <div className="space-y-6">
-            <TeamList teams={teams} maxTeams={snapshot.settings.max_teams} send={send} />
-            <Card title="Scoreboard"><Scoreboard rows={snapshot.scoreboard} highlightId={snapshot.buzzed?.id} /></Card>
-          </div>
+          <Card title={`Buzz order, question ${snapshot.round}`}>
+            <div className="mb-4">
+              <Button size="lg" onClick={() => { setError(""); send("reset_buzzer"); }}>Reset buzzer for next question</Button>
+            </div>
+            <BuzzOrder snap={snapshot} />
+          </Card>
+          <SlotList key={snapshot.max_teams} teams={teams} slots={snapshot.max_teams} send={(t, d) => { setError(""); send(t, d); }} />
         </div>
       </div>
     </main>

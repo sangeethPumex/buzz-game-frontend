@@ -1,7 +1,6 @@
 "use client";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
-import { Card } from "@/components/ui/Card";
 import { ConnectionBanner } from "@/components/game/ConnectionBanner";
 import { JoinForm } from "@/components/game/JoinForm";
 import { useGameSocket } from "@/hooks/useGameSocket";
@@ -17,11 +16,11 @@ export default function JoinPage() {
     token,
     enabled: token !== undefined,
     onRegistered: (d) => saveSession({ teamId: d.team_id, token: d.token }),
-    onEvent: (e) => e.type === "error" && setError(e.data.message),
+    onEvent: (e) => setError(e.data.message),
   });
 
   useEffect(() => {
-    if (snapshot?.you && snapshot.phase !== "LOBBY") router.replace("/play");
+    if (snapshot?.you) router.replace("/play");
   }, [snapshot, router]);
 
   // The server did not recognise the stored token: treat as a new visitor.
@@ -34,22 +33,13 @@ export default function JoinPage() {
       <ConnectionBanner status={status} />
       <div className="mx-auto max-w-lg space-y-6 p-6">
         <h1 className="text-center text-3xl font-semibold text-ink">Quiz Buzzer</h1>
-        {!snapshot ? null : snapshot.you ? (
-          <Card title="Waiting room">
-            <p className="text-xl font-semibold">{snapshot.you.name}</p>
-            <p className="mt-1 text-muted">{snapshot.you.members.join(", ")}</p>
-            <p className="mt-6 text-base font-medium text-accent">Waiting for the quiz master to start…</p>
-            <p className="mt-2 text-sm text-muted">
-              {snapshot.team_count} of {snapshot.settings.max_teams} teams joined
-            </p>
-          </Card>
-        ) : (
+        {snapshot && !snapshot.you && (
           <JoinForm
-            slotsLeft={snapshot.settings.max_teams - snapshot.team_count}
+            slotsLeft={snapshot.max_teams - snapshot.team_count}
             error={error}
-            onSubmit={(name, members) => {
+            onSubmit={(name) => {
               setError("");
-              send("register", { name, members });
+              send("register", { name });
             }}
           />
         )}

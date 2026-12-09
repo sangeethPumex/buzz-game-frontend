@@ -1,0 +1,32 @@
+import { TeamName } from "@/components/game/TeamName";
+import { teamColors } from "@/lib/teamColor";
+import type { Snapshot } from "@/lib/types";
+
+/** Who buzzed, in the order the server received it, with each team's gap behind the first. */
+export function BuzzOrder({ snap, big = false }: { snap: Snapshot; big?: boolean }) {
+  const colors = teamColors(snap.teams);
+  if (snap.order.length === 0) {
+    return <p className={`${big ? "text-4xl" : "text-base"} text-muted`}>Waiting for the first buzz…</p>;
+  }
+  return (
+    <ol className={`space-y-2 ${big ? "text-5xl" : "text-lg"}`}>
+      {snap.order.map((e) => (
+        <li
+          key={e.id}
+          className={`flex items-baseline justify-between gap-4 rounded-sd border px-4 py-3 ${
+            e.pos === 1 ? "border-accent bg-accent/15" : "border-line bg-surface"
+          }`}
+        >
+          <span className="truncate">
+            <span className="mr-4 tabular-nums text-muted">{e.pos}</span>
+            <TeamName id={e.id} name={e.name} colors={colors} />
+            <span className={`ml-3 ${big ? "text-2xl" : "text-xs"} text-muted`}>Slot {e.slot}</span>
+          </span>
+          <span className={`${big ? "text-3xl" : "text-sm"} tabular-nums text-sub`}>
+            {e.pos === 1 ? "first" : `+${e.gap_ms.toFixed(1)} ms`}
+          </span>
+        </li>
+      ))}
+    </ol>
+  );
+}
