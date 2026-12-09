@@ -69,3 +69,7 @@ export interface GameRecord {
   winner: string;
   results: { name: string; score: number }[];
 }
+
+/** Name(s) of the top scorer(s) on a scoreboard sorted by score; ties are joined. */
+export const winners = (rows: ScoreRow[]) =>
+  rows.filter((r) => r.score === rows[0]?.score).map((r) => r.name).join(", ") || "none";

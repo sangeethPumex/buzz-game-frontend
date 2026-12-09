@@ -22,7 +22,7 @@ export function GameControls({ snap, send }: Props) {
     : phase === "JUDGED" ? (wrong
       ? (nextTeam ? `Marked wrong. ${nextTeam.name} buzzed next: pass the question to them.` : "Marked wrong. Reopen the buzzer or move on.")
       : "Marked correct. Move on when ready.")
-    : "No questions left. The game is over.";
+    : "Game over. Final scores are showing on every screen.";
 
   return (
     <Card title="Game controls">
@@ -65,6 +65,15 @@ export function GameControls({ snap, send }: Props) {
 
           {(phase === "QUESTION_PENDING" || phase === "ARMED") && (
             <Button variant="secondary" onClick={() => send("next")}>Skip to next question</Button>
+          )}
+
+          {phase !== "LOBBY" && phase !== "ENDED" && (
+            <Button
+              variant="outlineDanger"
+              onClick={() => confirm("End the game now and show the final scores to everyone?") && send("end_game")}
+            >
+              End game
+            </Button>
           )}
 
           {current && phase !== "LOBBY" && phase !== "ENDED" && (

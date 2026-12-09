@@ -1,4 +1,5 @@
 "use client";
+import { winners } from "@/lib/types";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { BuzzButton } from "@/components/game/BuzzButton";
@@ -58,7 +59,7 @@ export default function PlayPage() {
           </div>
 
           {snapshot.phase === "LOBBY" && <Card><p className="text-base">Waiting for the quiz master to start…</p></Card>}
-          {snapshot.phase === "ENDED" && <Card><p className="text-xl font-semibold">Game over — thanks for playing!</p></Card>}
+          {snapshot.phase === "ENDED" && <Card><p className="text-xl font-semibold">Game over. Winner: {winners(snapshot.scoreboard)}</p></Card>}
           {snapshot.question && (
             <Card>
               <QuestionCard question={snapshot.question} reveal={snapshot.reveal} />

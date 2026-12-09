@@ -1,4 +1,5 @@
 "use client";
+import { winners } from "@/lib/types";
 import { BuzzWinner } from "@/components/game/BuzzWinner";
 import { ConnectionBanner } from "@/components/game/ConnectionBanner";
 import { PhaseBadge } from "@/components/game/PhaseBadge";
@@ -16,7 +17,7 @@ export default function DisplayPage() {
           <div className="space-y-8">
             <PhaseBadge phase={snapshot.phase} />
             {snapshot.phase === "LOBBY" && <h1 className="text-7xl font-semibold text-accent">Waiting to start…</h1>}
-            {snapshot.phase === "ENDED" && <h1 className="text-7xl font-semibold text-accent">Final scores</h1>}
+            {snapshot.phase === "ENDED" && <h1 className="text-7xl font-semibold text-accent">Final scores. Winner: {winners(snapshot.scoreboard)}</h1>}
             <QuestionCard question={snapshot.question} reveal={snapshot.reveal} big />
             <BuzzWinner snap={snapshot} big />
           </div>
