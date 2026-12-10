@@ -2,13 +2,16 @@ import { TeamName } from "@/components/game/TeamName";
 import { teamColors } from "@/lib/teamColor";
 import type { Snapshot } from "@/lib/types";
 
-/** Who buzzed, in the order the server received it, with each team's gap behind the first. */
+/** Who buzzed, in the order the server received it, with each team's gap behind the first; then who hasn't. */
 export function BuzzOrder({ snap, big = false }: { snap: Snapshot; big?: boolean }) {
   const colors = teamColors(snap.teams);
-  if (snap.order.length === 0) {
-    return <p className={`${big ? "text-4xl" : "text-base"} text-muted`}>Waiting for the first buzz…</p>;
-  }
+  const buzzed = new Set(snap.order.map((e) => e.id));
+  const waiting = snap.teams.filter((t) => !buzzed.has(t.id));
   return (
+    <div className="space-y-6">
+      {snap.order.length === 0 && (
+        <p className={`${big ? "text-4xl" : "text-base"} text-muted`}>Waiting for the first buzz…</p>
+      )}
     <ol className={`space-y-2 ${big ? "text-5xl" : "text-lg"}`}>
       {snap.order.map((e) => (
         <li
@@ -28,5 +31,21 @@ export function BuzzOrder({ snap, big = false }: { snap: Snapshot; big?: boolean
         </li>
       ))}
     </ol>
+      {waiting.length > 0 && (
+        <section>
+          <h3 className={`mb-2 font-semibold text-bad ${big ? "text-3xl" : "text-sm"}`}>
+            Not pressed ({waiting.length})
+          </h3>
+          <ul className={`flex flex-wrap gap-2 ${big ? "text-3xl" : "text-sm"}`}>
+            {waiting.map((t) => (
+              <li key={t.id} className="rounded-sd border border-dashed border-bad/40 bg-bad/5 px-3 py-2 text-bad">
+                <strong>{t.name}</strong>
+                <span className="ml-2 opacity-70">Team {t.slot}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+    </div>
   );
 }

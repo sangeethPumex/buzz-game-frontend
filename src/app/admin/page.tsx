@@ -25,7 +25,7 @@ export default function AdminPage() {
         <div className="grid gap-6 lg:grid-cols-[1fr_24rem]">
           <Card title={`Buzz order, question ${snapshot.round}`}>
             <div className="mb-4">
-              <Button size="lg" onClick={() => { setError(""); send("reset_buzzer"); }}>Reset buzzer for next question</Button>
+              <Button size="lg" className="w-full" onClick={() => { setError(""); send("reset_buzzer"); }}>Reset buzzer for next question</Button>
             </div>
             <BuzzOrder snap={snapshot} />
           </Card>
