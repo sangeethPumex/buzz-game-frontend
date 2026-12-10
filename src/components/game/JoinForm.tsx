@@ -11,6 +11,12 @@ interface Props {
   onSubmit: (name: string) => void;
 }
 
+/** Capitals and digits with at most one space, never leading. A trailing one is trimmed on submit. */
+function cleanName(raw: string) {
+  const [first, ...rest] = raw.toUpperCase().replace(/[^A-Z0-9 ]/g, "").trimStart().split(" ");
+  return rest.length ? `${first} ${rest.join("")}` : first;
+}
+
 export function JoinForm({ slotsLeft, error, onSubmit }: Props) {
   const [name, setName] = useState("");
   const closed = slotsLeft <= 0;
@@ -21,10 +27,10 @@ export function JoinForm({ slotsLeft, error, onSubmit }: Props) {
         className="space-y-4"
         onSubmit={(e) => {
           e.preventDefault();
-          onSubmit(name);
+          onSubmit(name.trim());
         }}
       >
-        <Input label="Team name" value={name} onChange={(e) => setName(e.target.value.toUpperCase().replace(/[^A-Z ]/g, ""))} autoCapitalize="characters" maxLength={40} required disabled={closed} autoFocus />
+        <Input label="Team name" value={name} onChange={(e) => setName(cleanName(e.target.value))} autoCapitalize="characters" maxLength={40} required disabled={closed} autoFocus />
         <ErrorText>{error}</ErrorText>
         <Button type="submit" size="lg" className="w-full" disabled={closed}>
           Join
