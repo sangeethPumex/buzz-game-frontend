@@ -20,7 +20,7 @@ export function SlotList({ teams, slots, send }: Props) {
   return (
     <Card title={`Teams ${teams.length}/${slots}`}>
       <form
-        className="mb-4 flex items-end gap-2"
+        className="mb-4 flex flex-wrap items-end gap-2"
         onSubmit={(e) => {
           e.preventDefault();
           send("set_max_teams", { max: n });
@@ -38,7 +38,7 @@ export function SlotList({ teams, slots, send }: Props) {
           />
         </label>
         <Button type="submit" variant="secondary" disabled={n === slots}>Update</Button>
-        <Button type="button" variant="outlineDanger" className="ml-auto" disabled={teams.length === 0} onClick={() => confirm(`Remove all ${teams.length} teams?`) && send("remove_all_teams")}>
+        <Button type="button" variant="outlineDanger" className="ml-auto whitespace-nowrap" disabled={teams.length === 0} onClick={() => confirm(`Remove all ${teams.length} teams?`) && send("remove_all_teams")}>
           Remove all
         </Button>
       </form>

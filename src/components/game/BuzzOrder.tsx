@@ -33,12 +33,12 @@ export function BuzzOrder({ snap, big = false }: { snap: Snapshot; big?: boolean
     </ol>
       {waiting.length > 0 && (
         <section>
-          <h3 className={`mb-2 font-semibold text-bad ${big ? "text-3xl" : "text-sm"}`}>
-            Not pressed ({waiting.length})
+          <h3 className={`mb-2 font-semibold text-muted ${big ? "text-3xl" : "text-sm"}`}>
+            {snap.order.length === 0 ? "Ready" : "Yet to press"} ({waiting.length})
           </h3>
           <ul className={`flex flex-wrap gap-2 ${big ? "text-3xl" : "text-sm"}`}>
             {waiting.map((t) => (
-              <li key={t.id} className="rounded-sd border border-dashed border-bad/40 bg-bad/5 px-3 py-2 text-bad">
+              <li key={t.id} className="rounded-sd border border-dashed border-line bg-tint px-3 py-2 text-muted">
                 <strong>{t.name}</strong>
                 <span className="ml-2 opacity-70">Team {t.slot}</span>
               </li>
