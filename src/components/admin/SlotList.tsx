@@ -27,7 +27,7 @@ export function SlotList({ teams, slots, send }: Props) {
         }}
       >
         <label className="block space-y-1">
-          <span className="text-xs font-medium text-sub">Number of teams</span>
+          <span className="block text-xs font-medium text-sub">Number of teams</span>
           <input
             type="number"
             min={1}

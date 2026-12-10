@@ -24,7 +24,7 @@ export function JoinForm({ slotsLeft, error, onSubmit }: Props) {
           onSubmit(name);
         }}
       >
-        <Input label="Team name" value={name} onChange={(e) => setName(e.target.value)} maxLength={40} required disabled={closed} autoFocus />
+        <Input label="Team name" value={name} onChange={(e) => setName(e.target.value.toUpperCase().replace(/[^A-Z ]/g, ""))} autoCapitalize="characters" maxLength={40} required disabled={closed} autoFocus />
         <ErrorText>{error}</ErrorText>
         <Button type="submit" size="lg" className="w-full" disabled={closed}>
           Join
